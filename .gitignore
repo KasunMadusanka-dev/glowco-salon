@@ -1,0 +1,46 @@
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+
+# Build files
+dist
+dist-ssr
+
+# Local files
+*.local
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Backend environment variables
+server/.env
+server/.env.*
+!server/.env.example
+
+# Vercel local settings
+.vercel
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Ignore backend for frontend deployment
+server/

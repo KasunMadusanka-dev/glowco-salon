@@ -1,0 +1,6 @@
+
+server/
+.env
+.env.*
+.vercel/
+node_modules/
