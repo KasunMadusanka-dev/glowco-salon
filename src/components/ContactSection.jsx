@@ -11,6 +11,19 @@ import {
 
 import { SALON_INFO } from '../data/salonData';
 
+const PHONE_ERROR_MESSAGE =
+  'Please enter a valid Sri Lankan mobile number (e.g. 077 123 4567 or +94 77 123 4567).';
+
+function validateSriLankanMobile(phone) {
+  const digits = phone.replace(/\D/g, '');
+
+  return (
+    /^07\d{8}$/.test(digits) ||
+    /^947\d{8}$/.test(digits) ||
+    /^00947\d{8}$/.test(digits)
+  );
+}
+
 export default function ContactSection({ onBookNow }) {
   const [formData, setFormData] = useState({
     name: '',
@@ -19,13 +32,41 @@ export default function ContactSection({ onBookNow }) {
     message: '',
   });
 
+  const [phoneError, setPhoneError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const handlePhoneChange = (e) => {
+    const value = e.target.value;
+
+    setFormData((previous) => ({
+      ...previous,
+      phone: value,
+    }));
+
+    if (phoneError) {
+      setPhoneError(
+        value.trim() && !validateSriLankanMobile(value)
+          ? PHONE_ERROR_MESSAGE
+          : '',
+      );
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!formData.name.trim() || !formData.message.trim()) return;
 
+    if (
+      formData.phone.trim() &&
+      !validateSriLankanMobile(formData.phone)
+    ) {
+      setPhoneError(PHONE_ERROR_MESSAGE);
+      document.getElementById('contact-phone')?.focus();
+      return;
+    }
+
+    setPhoneError('');
     setSubmitted(true);
   };
 
@@ -37,6 +78,7 @@ export default function ContactSection({ onBookNow }) {
       message: '',
     });
 
+    setPhoneError('');
     setSubmitted(false);
   };
 
@@ -243,7 +285,10 @@ export default function ContactSection({ onBookNow }) {
                         placeholder="e.g., Dilani Fernando"
                         value={formData.name}
                         onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
+                          setFormData({
+                            ...formData,
+                            name: e.target.value,
+                          })
                         }
                         className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] transition-colors focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                       />
@@ -260,13 +305,31 @@ export default function ContactSection({ onBookNow }) {
                       <input
                         id="contact-phone"
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         placeholder="+94 77 123 4567"
                         value={formData.phone}
-                        onChange={(e) =>
-                          setFormData({ ...formData, phone: e.target.value })
+                        onChange={handlePhoneChange}
+                        aria-invalid={Boolean(phoneError)}
+                        aria-describedby={
+                          phoneError ? 'contact-phone-error' : undefined
                         }
-                        className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] transition-colors focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                        className={`mt-2 w-full rounded-xl border bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] transition-colors focus:bg-[#FCFBF8] focus:outline-none ${
+                          phoneError
+                            ? 'border-red-500 focus:border-red-500'
+                            : 'border-[#DFD0BE] focus:border-[#8C6239]'
+                        }`}
                       />
+
+                      {phoneError && (
+                        <p
+                          id="contact-phone-error"
+                          role="alert"
+                          className="mt-2 text-xs leading-relaxed text-red-600"
+                        >
+                          {phoneError}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -282,7 +345,10 @@ export default function ContactSection({ onBookNow }) {
                       id="contact-topic"
                       value={formData.topic}
                       onChange={(e) =>
-                        setFormData({ ...formData, topic: e.target.value })
+                        setFormData({
+                          ...formData,
+                          topic: e.target.value,
+                        })
                       }
                       className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] transition-colors focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                     >
@@ -308,7 +374,10 @@ export default function ContactSection({ onBookNow }) {
                       placeholder="Share your preferred dates, hair goals, or any questions for our stylists..."
                       value={formData.message}
                       onChange={(e) =>
-                        setFormData({ ...formData, message: e.target.value })
+                        setFormData({
+                          ...formData,
+                          message: e.target.value,
+                        })
                       }
                       className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] transition-colors focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                     />

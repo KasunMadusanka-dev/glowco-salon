@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @theme {
@@ -16,7 +17,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 72px;
     font-family: var(--font-sans);
     background-color: #FCFBF8;
     color: #2B1E16;

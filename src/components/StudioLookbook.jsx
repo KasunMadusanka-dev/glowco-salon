@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { LOOKBOOK_CATEGORIES, LOOKBOOK_ITEMS } from '../data/salonData';
@@ -137,7 +138,7 @@ export default function StudioLookbook({ onBookLook }) {
               aria-label={`Preview ${item.title} in lightbox`}
               className="group relative block w-full break-inside-avoid cursor-pointer overflow-hidden rounded-3xl border border-[#E6DACB] bg-[#EFE5D8] text-left shadow-[0_10px_28px_rgba(43,30,22,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(43,30,22,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A67C52]"
             >
-              <div className="overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden sm:aspect-auto">
                 <img
                   src={item.image}
                   alt={`${item.title} — ${item.category}`}
@@ -145,7 +146,7 @@ export default function StudioLookbook({ onBookLook }) {
                   height={item.height}
                   loading="lazy"
                   decoding="async"
-                  className={`${item.aspect} w-full object-cover object-top transition-transform duration-700 ${
+                  className={`h-full w-full object-cover object-top transition-transform duration-700 sm:h-auto ${
                     item.id === 'look-waves'
                       ? 'origin-top-right scale-[1.24] group-hover:scale-[1.29]'
                       : 'group-hover:scale-105'
@@ -208,7 +209,7 @@ export default function StudioLookbook({ onBookLook }) {
                 width={activeItem.width}
                 height={activeItem.height}
                 decoding="async"
-                className={`max-h-[55vh] w-full object-cover object-top md:max-h-[82vh] ${
+                className={`max-h-[55vh] w-full object-cover object-top md:aspect-[3/4] md:max-h-[82vh] ${
                   activeItem.id === 'look-waves' ? 'origin-top-right scale-[1.24]' : ''
                 }`}
               />

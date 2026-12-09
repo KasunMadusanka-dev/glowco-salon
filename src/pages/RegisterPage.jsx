@@ -15,10 +15,24 @@ import {
   CheckCircle,
 } from 'lucide-react';
 
+const PHONE_ERROR_MESSAGE =
+  'Please enter a valid Sri Lankan mobile number (e.g. 077 123 4567 or +94 77 123 4567).';
+
+function validateSriLankanMobile(phone) {
+  const digits = phone.replace(/\D/g, '');
+
+  return (
+    /^07\d{8}$/.test(digits) ||
+    /^947\d{8}$/.test(digits) ||
+    /^00947\d{8}$/.test(digits)
+  );
+}
+
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [notification, setNotification] = useState(null);
+  const [phoneError, setPhoneError] = useState('');
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -36,12 +50,32 @@ export default function RegisterPage() {
       [name]: value,
     }));
 
-    // Clear the notification when the user edits the form.
+    if (name === 'phone') {
+      setPhoneError('');
+    }
+
     setNotification(null);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!validateSriLankanMobile(formData.phone)) {
+      setPhoneError(PHONE_ERROR_MESSAGE);
+      document.getElementById('phone')?.focus();
+      return;
+    }
+
+    setPhoneError('');
+
+    if (formData.password.length < 8) {
+      setNotification({
+        type: 'error',
+        message: 'Password must contain at least 8 characters.',
+      });
+      document.getElementById('password')?.focus();
+      return;
+    }
 
     if (formData.password !== formData.confirmPassword) {
       setNotification({
@@ -213,14 +247,31 @@ export default function RegisterPage() {
                   id="phone"
                   name="phone"
                   type="tel"
+                  inputMode="tel"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Enter your phone number"
                   autoComplete="tel"
+                  aria-invalid={Boolean(phoneError)}
+                  aria-describedby={phoneError ? 'phone-error' : undefined}
                   required
-                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                  className={`w-full rounded-xl border bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:ring-2 ${
+                    phoneError
+                      ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
+                      : 'border-[#E8DDD0] focus:border-[#8B705A] focus:ring-[#E8DDD0]'
+                  }`}
                 />
               </div>
+
+              {phoneError && (
+                <p
+                  id="phone-error"
+                  role="alert"
+                  className="mt-2 text-sm leading-5 text-red-600"
+                >
+                  {phoneError}
+                </p>
+              )}
             </div>
 
             {/* Password */}
@@ -246,6 +297,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="Create a password"
                   autoComplete="new-password"
+                  minLength={8}
                   required
                   className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
@@ -259,6 +311,10 @@ export default function RegisterPage() {
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
+
+              <p className="mt-2 text-xs text-[#88796B]">
+                Password must contain at least 8 characters.
+              </p>
             </div>
 
             {/* Confirm Password */}
@@ -284,6 +340,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="Re-enter your password"
                   autoComplete="new-password"
+                  minLength={8}
                   required
                   className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
