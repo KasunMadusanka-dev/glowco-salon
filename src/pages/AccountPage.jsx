@@ -8,12 +8,15 @@ import {
   ArrowLeft,
   Home,
   LogOut,
+  Pencil,
+  Save,
+  X,
 } from 'lucide-react';
 
 export default function AccountPage() {
   const navigate = useNavigate();
 
-  const [customer] = useState(() => {
+  const [customer, setCustomer] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('glowco_customer') || 'null');
     } catch {
@@ -21,11 +24,70 @@ export default function AccountPage() {
     }
   });
 
-  const handleLogout = () => {
-    // Remove temporary customer login data
-    localStorage.removeItem('glowco_customer');
+  const [isEditing, setIsEditing] = useState(false);
+  const [notification, setNotification] = useState('');
 
-    // Return to Home Page
+  const [formData, setFormData] = useState({
+    name: customer?.name || '',
+    email: customer?.email || '',
+    phone: customer?.phone || '',
+  });
+
+  const handleEdit = () => {
+    setFormData({
+      name: customer.name || '',
+      email: customer.email || '',
+      phone: customer.phone || '',
+    });
+
+    setNotification('');
+    setIsEditing(true);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setNotification('');
+  };
+
+  const handleSave = (e) => {
+    e.preventDefault();
+
+    const updatedCustomer = {
+      ...customer,
+      name: formData.name.trim(),
+      email: formData.email.trim().toLowerCase(),
+      phone: formData.phone.trim(),
+    };
+
+    localStorage.setItem(
+      'glowco_customer',
+      JSON.stringify(updatedCustomer)
+    );
+
+    setCustomer(updatedCustomer);
+    setIsEditing(false);
+    setNotification('Your profile has been updated successfully.');
+  };
+
+  const handleCancel = () => {
+    setFormData({
+      name: customer.name || '',
+      email: customer.email || '',
+      phone: customer.phone || '',
+    });
+
+    setIsEditing(false);
+    setNotification('');
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('glowco_customer');
     navigate('/', { replace: true });
   };
 
@@ -112,65 +174,190 @@ export default function AccountPage() {
           </div>
 
           <div className="p-6 sm:p-10">
-            <h3 className="mb-6 font-serif text-2xl text-[#2B1E16]">
-              Personal Information
-            </h3>
 
-            <div className="space-y-5">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <h3 className="font-serif text-2xl text-[#2B1E16]">
+                Personal Information
+              </h3>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-[#EFE7DE] p-4">
-                <Mail className="h-5 w-5 shrink-0 text-[#A18A73]" />
+              {!isEditing && (
+                <button
+                  type="button"
+                  onClick={handleEdit}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2B1E16] px-5 py-2.5 text-sm font-semibold text-[#2B1E16] transition hover:bg-[#F5EFE6]"
+                >
+                  <Pencil className="h-4 w-4" />
+                  Edit Profile
+                </button>
+              )}
+            </div>
 
-                <div className="min-w-0">
-                  <p className="text-xs text-[#A18A73]">
-                    Email Address
-                  </p>
-
-                  <p className="mt-1 break-all text-sm text-[#2B1E16]">
-                    {customer.email || 'Not provided'}
-                  </p>
-                </div>
+            {notification && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+              >
+                {notification}
               </div>
+            )}
 
-              {customer.phone && (
-                <div className="flex items-center gap-4 rounded-2xl border border-[#EFE7DE] p-4">
-                  <Phone className="h-5 w-5 shrink-0 text-[#A18A73]" />
+            {isEditing ? (
+              <form onSubmit={handleSave} className="space-y-5">
 
-                  <div>
-                    <p className="text-xs text-[#A18A73]">
-                      Phone Number
-                    </p>
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-2 block text-sm font-medium text-[#49372B]"
+                  >
+                    Full Name
+                  </label>
 
-                    <p className="mt-1 text-sm text-[#2B1E16]">
-                      {customer.phone}
-                    </p>
+                  <div className="relative">
+                    <UserRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#A18A73]" />
+
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      autoComplete="name"
+                      className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                    />
                   </div>
                 </div>
-              )}
 
-            </div>
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-sm font-medium text-[#49372B]"
+                  >
+                    Email Address
+                  </label>
 
-            <div className="mt-8 flex flex-col gap-3 border-t border-[#EFE7DE] pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#A18A73]" />
 
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2B1E16] px-6 py-3 text-sm font-semibold text-[#2B1E16] transition hover:bg-[#F5EFE6]"
-              >
-                <Home className="h-4 w-4" />
-                Go to Home Page
-              </button>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      autoComplete="email"
+                      className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                    />
+                  </div>
+                </div>
 
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3E2C22]"
-              >
-                <LogOut className="h-4 w-4" />
-                Logout
-              </button>
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="mb-2 block text-sm font-medium text-[#49372B]"
+                  >
+                    Phone Number
+                  </label>
 
-            </div>
+                  <div className="relative">
+                    <Phone className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#A18A73]" />
+
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      inputMode="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      autoComplete="tel"
+                      placeholder="Enter your phone number"
+                      className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-3 border-t border-[#EFE7DE] pt-6 sm:flex-row sm:justify-end">
+
+                  <button
+                    type="button"
+                    onClick={handleCancel}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E8DDD0] px-6 py-3 text-sm font-semibold text-[#817469] transition hover:bg-[#F5EFE6]"
+                  >
+                    <X className="h-4 w-4" />
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3E2C22]"
+                  >
+                    <Save className="h-4 w-4" />
+                    Save Changes
+                  </button>
+
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="space-y-5">
+
+                  <div className="flex items-center gap-4 rounded-2xl border border-[#EFE7DE] p-4">
+                    <Mail className="h-5 w-5 shrink-0 text-[#A18A73]" />
+
+                    <div className="min-w-0">
+                      <p className="text-xs text-[#A18A73]">
+                        Email Address
+                      </p>
+
+                      <p className="mt-1 break-all text-sm text-[#2B1E16]">
+                        {customer.email || 'Not provided'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {customer.phone && (
+                    <div className="flex items-center gap-4 rounded-2xl border border-[#EFE7DE] p-4">
+                      <Phone className="h-5 w-5 shrink-0 text-[#A18A73]" />
+
+                      <div>
+                        <p className="text-xs text-[#A18A73]">
+                          Phone Number
+                        </p>
+
+                        <p className="mt-1 text-sm text-[#2B1E16]">
+                          {customer.phone}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                </div>
+
+                <div className="mt-8 flex flex-col gap-3 border-t border-[#EFE7DE] pt-6 sm:flex-row sm:items-center sm:justify-between">
+
+                  <button
+                    type="button"
+                    onClick={() => navigate('/')}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2B1E16] px-6 py-3 text-sm font-semibold text-[#2B1E16] transition hover:bg-[#F5EFE6]"
+                  >
+                    <Home className="h-4 w-4" />
+                    Go to Home Page
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3E2C22]"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                  </button>
+
+                </div>
+              </>
+            )}
 
           </div>
         </div>

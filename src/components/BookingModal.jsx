@@ -113,10 +113,12 @@ export default function BookingModal({ initialSelection, onClose }) {
   );
 
   const [phoneError, setPhoneError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [confirmedRef, setConfirmedRef] = useState(null);
 
   const modalRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const dateInputRef = useRef(null);
 
   useEffect(() => {
     const previousFocus = document.activeElement;
@@ -239,10 +241,75 @@ export default function BookingModal({ initialSelection, onClose }) {
     }
 
     setPhoneError('');
+    setSaveError('');
 
     const code = 'GB-' + Math.floor(1000 + Math.random() * 9000);
 
-    setConfirmedRef(code);
+    try {
+      const existingBookings = JSON.parse(
+        localStorage.getItem('glowco_bookings') || '[]',
+      );
+
+      if (!Array.isArray(existingBookings)) {
+        throw new Error('Invalid booking data.');
+      }
+
+      const storedCustomer = JSON.parse(
+        localStorage.getItem('glowco_customer') || 'null',
+      );
+
+      const customerEmail =
+        typeof storedCustomer?.email === 'string'
+          ? storedCustomer.email.trim().toLowerCase()
+          : '';
+
+      const newBooking = {
+        reference: code,
+        bookingType: customerEmail ? 'customer' : 'guest',
+        customerEmail: customerEmail || null,
+        customerName: guestName.trim(),
+        customerPhone: guestPhone.trim(),
+        service,
+        offer: activeOffer?.title || null,
+        price: bookingPrice || 'Please confirm',
+        stylist,
+        date,
+        time: timeSlot,
+        notes: notes.trim(),
+        status: 'Pending',
+        createdAt: new Date().toISOString(),
+      };
+
+      localStorage.setItem(
+        'glowco_bookings',
+        JSON.stringify([...existingBookings, newBooking]),
+      );
+
+      setConfirmedRef(code);
+    } catch (error) {
+      console.error('Booking could not be saved:', error);
+      setSaveError(
+        'We could not save your booking request. Please try again.',
+      );
+    }
+  };
+
+  const handleOpenDatePicker = () => {
+    const input = dateInputRef.current;
+
+    if (!input) return;
+
+    try {
+      if (typeof input.showPicker === 'function') {
+        input.showPicker();
+      } else {
+        input.focus();
+        input.click();
+      }
+    } catch {
+      input.focus();
+      input.click();
+    }
   };
 
   return (
@@ -514,6 +581,7 @@ export default function BookingModal({ initialSelection, onClose }) {
 
                     <div className="relative mt-2">
                       <input
+                        ref={dateInputRef}
                         id="booking-date"
                         type="date"
                         required
@@ -523,7 +591,14 @@ export default function BookingModal({ initialSelection, onClose }) {
                         className="h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] pl-4 pr-12 text-left text-sm leading-normal text-[#2B1E16] [color-scheme:light] [&::-webkit-calendar-picker-indicator]:opacity-0 focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                       />
 
-                      <Calendar className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#2B1E16]" />
+                      <button
+                        type="button"
+                        aria-label="Open date picker"
+                        onClick={handleOpenDatePicker}
+                        className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#2B1E16] transition-colors hover:bg-[#E8DDD0]"
+                      >
+                        <Calendar className="h-5 w-5" />
+                      </button>
                     </div>
                   </div>
 
@@ -645,6 +720,15 @@ export default function BookingModal({ initialSelection, onClose }) {
                     className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                   />
                 </div>
+
+                {saveError && (
+                  <p
+                    role="alert"
+                    className="text-sm leading-relaxed text-red-600"
+                  >
+                    {saveError}
+                  </p>
+                )}
 
                 <button
                   type="submit"
