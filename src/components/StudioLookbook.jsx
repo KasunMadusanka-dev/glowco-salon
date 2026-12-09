@@ -138,7 +138,8 @@ export default function StudioLookbook({ onBookLook }) {
               aria-label={`Preview ${item.title} in lightbox`}
               className="group relative block w-full break-inside-avoid cursor-pointer overflow-hidden rounded-3xl border border-[#E6DACB] bg-[#EFE5D8] text-left shadow-[0_10px_28px_rgba(43,30,22,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(43,30,22,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A67C52]"
             >
-              <div className="aspect-[4/3] overflow-hidden sm:aspect-auto">
+              {/* Same Image Frame for Every Flyer */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <img
                   src={item.image}
                   alt={`${item.title} — ${item.category}`}
@@ -146,7 +147,7 @@ export default function StudioLookbook({ onBookLook }) {
                   height={item.height}
                   loading="lazy"
                   decoding="async"
-                  className={`h-full w-full object-cover object-top transition-transform duration-700 sm:h-auto ${
+                  className={`absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ${
                     item.id === 'look-waves'
                       ? 'origin-top-right scale-[1.24] group-hover:scale-[1.29]'
                       : 'group-hover:scale-105'
@@ -202,16 +203,14 @@ export default function StudioLookbook({ onBookLook }) {
             </button>
 
             {/* Enlarged Image */}
-            <div className="relative flex items-center justify-center overflow-hidden bg-[#EFE5D8] md:col-span-7">
+            <div className="relative flex h-[42vh] min-h-[220px] max-h-[360px] w-full shrink-0 items-center justify-center overflow-hidden bg-[#EFE5D8] md:col-span-7 md:h-[min(72vh,620px)] md:min-h-0 md:max-h-none md:w-auto md:shrink">
               <img
                 src={activeItem.image}
                 alt={activeItem.title}
                 width={activeItem.width}
                 height={activeItem.height}
                 decoding="async"
-                className={`max-h-[55vh] w-full object-cover object-top md:aspect-[3/4] md:max-h-[82vh] ${
-                  activeItem.id === 'look-waves' ? 'origin-top-right scale-[1.24]' : ''
-                }`}
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
 
               {/* Previous / Next Controls */}
@@ -225,6 +224,7 @@ export default function StudioLookbook({ onBookLook }) {
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
+
                   <button
                     type="button"
                     onClick={handleNext}
