@@ -330,7 +330,6 @@ export default function BookingModal({ initialSelection, onClose }) {
                       Preferred Date
                     </label>
                     <div className="relative mt-2">
-                      <Calendar className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#8C6239]" />
                       <input
                         id="booking-date"
                         type="date"
@@ -338,8 +337,9 @@ export default function BookingModal({ initialSelection, onClose }) {
                         min={TODAY_ISO}
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] py-3 pl-10 pr-3 text-sm text-[#2B1E16] [color-scheme:light] [&::-webkit-calendar-picker-indicator]:h-5 [&::-webkit-calendar-picker-indicator]:w-5 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:[filter:brightness(0)_saturate(100%)] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                        className="h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] pl-4 pr-12 text-left text-sm leading-normal text-[#2B1E16] [color-scheme:light] [&::-webkit-calendar-picker-indicator]:opacity-0 focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                       />
+                      <Calendar className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#2B1E16]" />
                     </div>
                   </div>
 
