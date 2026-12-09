@@ -36,6 +36,9 @@ export default function LoginPage() {
 
     localStorage.setItem('glowco_customer', JSON.stringify(customer));
 
+    // Close the mobile keyboard before navigation.
+    document.activeElement?.blur();
+
     navigate('/');
   };
 
@@ -134,7 +137,7 @@ export default function LoginPage() {
                     placeholder="Enter your email"
                     required
                     autoComplete="email"
-                    className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                    className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                   />
                 </div>
               </div>
@@ -161,7 +164,7 @@ export default function LoginPage() {
                     placeholder="Enter your password"
                     required
                     autoComplete="current-password"
-                    className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                    className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                   />
 
                   <button

@@ -10,11 +10,15 @@ import {
   Eye,
   EyeOff,
   UserPlus,
+  X,
+  AlertCircle,
+  CheckCircle,
 } from 'lucide-react';
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [notification, setNotification] = useState(null);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -31,13 +35,19 @@ export default function RegisterPage() {
       ...previous,
       [name]: value,
     }));
+
+    // Clear the notification when the user edits the form.
+    setNotification(null);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      alert('Passwords do not match. Please try again.');
+      setNotification({
+        type: 'error',
+        message: 'Passwords do not match. Please try again.',
+      });
       return;
     }
 
@@ -47,7 +57,14 @@ export default function RegisterPage() {
       phone: formData.phone,
     });
 
-    alert('Registration UI is ready. Account creation will be connected later.');
+    setNotification({
+      type: 'success',
+      message: 'Registration UI is ready. Account creation will be connected later.',
+    });
+  };
+
+  const closeNotification = () => {
+    setNotification(null);
   };
 
   return (
@@ -83,6 +100,40 @@ export default function RegisterPage() {
               Join us for a more personal salon experience
             </p>
           </div>
+
+          {/* Non-blocking notification */}
+          {notification && (
+            <div
+              role={notification.type === 'error' ? 'alert' : 'status'}
+              aria-live="polite"
+              className={`mb-6 flex items-start gap-3 rounded-xl border p-4 ${
+                notification.type === 'error'
+                  ? 'border-red-200 bg-red-50 text-red-800'
+                  : 'border-green-200 bg-green-50 text-green-800'
+              }`}
+            >
+              <div className="mt-0.5 shrink-0">
+                {notification.type === 'error' ? (
+                  <AlertCircle size={19} />
+                ) : (
+                  <CheckCircle size={19} />
+                )}
+              </div>
+
+              <p className="flex-1 text-sm leading-6">
+                {notification.message}
+              </p>
+
+              <button
+                type="button"
+                onClick={closeNotification}
+                aria-label="Close notification"
+                className="shrink-0 rounded-md p-1 transition hover:bg-black/5"
+              >
+                <X size={18} />
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
