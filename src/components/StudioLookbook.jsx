@@ -188,7 +188,7 @@ export default function StudioLookbook({ onBookLook }) {
         >
           <div
             ref={lightboxRef}
-            className="animate-modal-reveal relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[2rem] border border-[#4E3A2D] bg-[#FCFBF8] shadow-2xl md:grid md:grid-cols-12"
+            className="animate-modal-reveal relative flex h-[85vh] max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-[2rem] border border-[#4E3A2D] bg-[#FCFBF8] shadow-2xl md:h-auto md:max-h-[92vh] md:grid md:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -238,7 +238,7 @@ export default function StudioLookbook({ onBookLook }) {
             </div>
 
             {/* Details Panel */}
-            <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5">
+            <div className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto p-6 sm:p-8 md:col-span-5 md:flex-none">
               <div>
                 <div className="flex items-center justify-between gap-2 pr-10">
                   <span className="rounded-full bg-[#F5EFE6] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C6239]">
