@@ -136,13 +136,20 @@ export default function RegisterPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Full Name */}
             <div>
-              <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-[#49372B]">
+              <label
+                htmlFor="fullName"
+                className="mb-2 block text-sm font-medium text-[#49372B]"
+              >
                 Full Name
               </label>
 
               <div className="relative">
-                <UserRound size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]" />
+                <UserRound
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]"
+                />
 
                 <input
                   id="fullName"
@@ -153,18 +160,25 @@ export default function RegisterPage() {
                   placeholder="Enter your full name"
                   autoComplete="name"
                   required
-                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
               </div>
             </div>
 
+            {/* Email Address */}
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#49372B]">
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-medium text-[#49372B]"
+              >
                 Email Address
               </label>
 
               <div className="relative">
-                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]" />
+                <Mail
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]"
+                />
 
                 <input
                   id="email"
@@ -175,18 +189,25 @@ export default function RegisterPage() {
                   placeholder="Enter your email"
                   autoComplete="email"
                   required
-                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
               </div>
             </div>
 
+            {/* Phone Number */}
             <div>
-              <label htmlFor="phone" className="mb-2 block text-sm font-medium text-[#49372B]">
+              <label
+                htmlFor="phone"
+                className="mb-2 block text-sm font-medium text-[#49372B]"
+              >
                 Phone Number
               </label>
 
               <div className="relative">
-                <Phone size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]" />
+                <Phone
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]"
+                />
 
                 <input
                   id="phone"
@@ -197,18 +218,25 @@ export default function RegisterPage() {
                   placeholder="Enter your phone number"
                   autoComplete="tel"
                   required
-                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
               </div>
             </div>
 
+            {/* Password */}
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-medium text-[#49372B]">
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm font-medium text-[#49372B]"
+              >
                 Password
               </label>
 
               <div className="relative">
-                <LockKeyhole size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]" />
+                <LockKeyhole
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]"
+                />
 
                 <input
                   id="password"
@@ -219,7 +247,7 @@ export default function RegisterPage() {
                   placeholder="Create a password"
                   autoComplete="new-password"
                   required
-                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
 
                 <button
@@ -233,13 +261,20 @@ export default function RegisterPage() {
               </div>
             </div>
 
+            {/* Confirm Password */}
             <div>
-              <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-[#49372B]">
+              <label
+                htmlFor="confirmPassword"
+                className="mb-2 block text-sm font-medium text-[#49372B]"
+              >
                 Confirm Password
               </label>
 
               <div className="relative">
-                <LockKeyhole size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]" />
+                <LockKeyhole
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A38D78]"
+                />
 
                 <input
                   id="confirmPassword"
@@ -250,7 +285,7 @@ export default function RegisterPage() {
                   placeholder="Re-enter your password"
                   autoComplete="new-password"
                   required
-                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
+                  className="w-full rounded-xl border border-[#E8DDD0] bg-[#FCFBF8] py-3.5 pl-12 pr-12 text-base sm:text-sm outline-none transition focus:border-[#8B705A] focus:ring-2 focus:ring-[#E8DDD0]"
                 />
 
                 <button
