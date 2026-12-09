@@ -126,7 +126,7 @@ export default function BookingModal({ initialSelection, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B1E16]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#2B1E16]/60 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="glowbook-modal-title"
@@ -134,7 +134,7 @@ export default function BookingModal({ initialSelection, onClose }) {
     >
       <div
         ref={modalRef}
-        className="animate-modal-reveal relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-[#E4D7C8] bg-[#FCFBF8] py-6 shadow-2xl sm:py-8"
+        className="animate-modal-reveal relative flex max-h-[calc(100dvh-2rem)] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-[#E4D7C8] bg-[#FCFBF8] py-6 shadow-2xl sm:py-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -147,7 +147,7 @@ export default function BookingModal({ initialSelection, onClose }) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="overflow-y-auto overscroll-contain px-6 sm:px-9">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 [-webkit-overflow-scrolling:touch] sm:px-9">
           {confirmedRef ? (
             <div className="py-6 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F5EFE6] text-[#8C6239]">
