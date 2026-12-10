@@ -1,3 +1,4 @@
+
 import { CalendarCheck, Leaf, MessageSquareHeart, ShieldCheck } from 'lucide-react';
 import { WHY_CHOOSE_US } from '../data/salonData';
 
@@ -10,7 +11,7 @@ const ICONS = {
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-[#2B1E16] py-20 text-[#FCFBF8] sm:py-24">
+    <section className="bg-[#2B1E16] py-12 text-[#FCFBF8] sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

@@ -1,9 +1,10 @@
+
 import { ArrowRight, Tag } from 'lucide-react';
 import { SPECIAL_OFFERS } from '../data/salonData';
 
 export default function OffersSection({ onClaimOffer }) {
   return (
-    <section id="offers" className="bg-[#F5EFE6] py-20 sm:py-24 lg:py-28">
+    <section id="offers" className="bg-[#F5EFE6] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6239]">

@@ -81,7 +81,7 @@ export default function StudioLookbook({ onBookLook }) {
   };
 
   return (
-    <section id="lookbook" className="bg-[#FAF6F0] py-20 sm:py-24 lg:py-28">
+    <section id="lookbook" className="bg-[#FAF6F0] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

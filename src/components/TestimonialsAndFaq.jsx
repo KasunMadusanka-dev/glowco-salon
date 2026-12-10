@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { FAQS, TESTIMONIALS } from '../data/salonData';
@@ -21,7 +22,7 @@ export default function TestimonialsAndFaq() {
   const currentReview = TESTIMONIALS[activeSlide];
 
   return (
-    <section id="testimonials" className="bg-[#FCFBF8] py-20 sm:py-24 lg:py-28">
+    <section id="testimonials" className="bg-[#FCFBF8] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Customer Testimonials Slider */}
         <div className="lg:col-span-6">

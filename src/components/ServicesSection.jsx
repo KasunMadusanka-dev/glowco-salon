@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { ArrowUpRight, Clock, Sparkles } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES } from '../data/salonData';
@@ -11,7 +12,7 @@ export default function ServicesSection({ onBookService }) {
       : SERVICES.filter((service) => service.category === activeCategory);
 
   return (
-    <section id="services" className="bg-[#FCFBF8] py-20 sm:py-24 lg:py-28">
+    <section id="services" className="bg-[#FCFBF8] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

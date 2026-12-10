@@ -1,9 +1,10 @@
+
 import { Calendar } from 'lucide-react';
 import { STYLISTS } from '../data/salonData';
 
 export default function StylistsSection({ onBookStylist }) {
   return (
-    <section id="stylists" className="bg-[#F5EFE6] py-20 sm:py-24 lg:py-28">
+    <section id="stylists" className="bg-[#F5EFE6] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="mx-auto max-w-2xl text-center">

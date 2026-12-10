@@ -335,7 +335,7 @@ export default function BookingModal({ initialSelection, onClose }) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 [-webkit-overflow-scrolling:touch] sm:px-9">
+        <div className="min-h-0 min-w-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 [-webkit-overflow-scrolling:touch] sm:px-9">
           {confirmedRef ? (
             <div className="py-6 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F5EFE6] text-[#8C6239]">
@@ -464,7 +464,7 @@ export default function BookingModal({ initialSelection, onClose }) {
 
               <form
                 onSubmit={handleConfirm}
-                className="mt-6 space-y-5"
+                className="mt-6 w-full min-w-0 space-y-5"
               >
                 {/* Service & Stylist */}
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -490,7 +490,7 @@ export default function BookingModal({ initialSelection, onClose }) {
                           setActiveOffer(null);
                         }
                       }}
-                      className="mt-2 h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-3.5 text-sm text-[#2B1E16] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                      className="mt-2 h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-3.5 text-base sm:text-sm text-[#2B1E16] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                     >
                       {SERVICES.map((item) => (
                         <option key={item.id} value={item.name}>
@@ -512,7 +512,7 @@ export default function BookingModal({ initialSelection, onClose }) {
                       id="booking-stylist"
                       value={stylist}
                       onChange={(e) => setStylist(e.target.value)}
-                      className="mt-2 h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-3.5 text-sm text-[#2B1E16] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                      className="mt-2 h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-3.5 text-base sm:text-sm text-[#2B1E16] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                     >
                       <option value="Any Available Specialist">
                         Any Available Specialist
@@ -588,7 +588,7 @@ export default function BookingModal({ initialSelection, onClose }) {
                         min={TODAY_ISO}
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] pl-4 pr-12 text-left text-sm leading-normal text-[#2B1E16] [color-scheme:light] [&::-webkit-calendar-picker-indicator]:opacity-0 focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                        className="h-12 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] pl-4 pr-12 text-left text-base sm:text-sm leading-normal text-[#2B1E16] [color-scheme:light] [&::-webkit-calendar-picker-indicator]:opacity-0 focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                       />
 
                       <button
@@ -658,7 +658,7 @@ export default function BookingModal({ initialSelection, onClose }) {
                         placeholder="Your name"
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
-                        className="w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] py-3 pl-10 pr-3 text-sm text-[#2B1E16] placeholder-[#9C897C] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                        className="w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] py-3 pl-10 pr-3 text-base sm:text-sm text-[#2B1E16] placeholder-[#9C897C] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -684,7 +684,7 @@ export default function BookingModal({ initialSelection, onClose }) {
                       aria-describedby={
                         phoneError ? 'booking-phone-error' : undefined
                       }
-                      className={`mt-2 w-full rounded-xl border bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] focus:bg-[#FCFBF8] focus:outline-none ${
+                      className={`mt-2 w-full rounded-xl border bg-[#FAF6F0] px-4 py-3 text-base sm:text-sm text-[#2B1E16] placeholder-[#9C897C] focus:bg-[#FCFBF8] focus:outline-none ${
                         phoneError
                           ? 'border-red-500 focus:border-red-500'
                           : 'border-[#DFD0BE] focus:border-[#8C6239]'
@@ -717,7 +717,7 @@ export default function BookingModal({ initialSelection, onClose }) {
                     placeholder="Hair length, bridal date, allergies, or special requests..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-sm text-[#2B1E16] placeholder-[#9C897C] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-[#DFD0BE] bg-[#FAF6F0] px-4 py-3 text-base sm:text-sm text-[#2B1E16] placeholder-[#9C897C] focus:border-[#8C6239] focus:bg-[#FCFBF8] focus:outline-none"
                   />
                 </div>
 

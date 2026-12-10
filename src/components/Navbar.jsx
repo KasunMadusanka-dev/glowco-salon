@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -84,7 +83,7 @@ export default function Navbar({ onBookNow }) {
           {/* Brand Logo */}
           <a
             href="#top"
-            className="group flex shrink-0 items-center gap-3 rounded-xl"
+            className="group flex shrink-0 items-center gap-3 rounded-xl lg:mr-6 xl:mr-8"
             aria-label="GlowBook by Glow & Co. Salon Home"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C7B4] bg-[#F5EFE6] text-[#2B1E16] transition-transform duration-300 group-hover:scale-105">
@@ -113,7 +112,7 @@ export default function Navbar({ onBookNow }) {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden items-center gap-6 lg:mr-4 lg:flex xl:mr-6 xl:gap-8"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-3 lg:mr-6 lg:flex xl:mr-8 xl:gap-6"
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map((link) => (
@@ -128,13 +127,13 @@ export default function Navbar({ onBookNow }) {
           </nav>
 
           {/* Desktop Account / Bookings / Login / Sign Up / Booking */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-3 xl:gap-4">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-3">
 
             {customer ? (
               <>
                 <Link
                   to="/my-bookings"
-                  className="hidden h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium leading-none text-[#5A463B] transition hover:bg-[#F5EFE6] hover:text-[#2B1E16] lg:inline-flex"
+                  className="hidden h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-1.5 text-sm font-medium leading-none text-[#5A463B] transition hover:bg-[#F5EFE6] hover:text-[#2B1E16] xl:px-2.5 lg:inline-flex"
                 >
                   <CalendarDays className="h-4 w-4 shrink-0" />
                   My Bookings
@@ -142,7 +141,7 @@ export default function Navbar({ onBookNow }) {
 
                 <Link
                   to="/account"
-                  className="hidden h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium leading-none text-[#5A463B] transition hover:bg-[#F5EFE6] hover:text-[#2B1E16] lg:inline-flex"
+                  className="hidden h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-1.5 text-sm font-medium leading-none text-[#5A463B] transition hover:bg-[#F5EFE6] hover:text-[#2B1E16] xl:px-2.5 lg:inline-flex"
                 >
                   <UserRound className="h-4 w-4 shrink-0" />
                   My Account
@@ -152,7 +151,7 @@ export default function Navbar({ onBookNow }) {
               <>
                 <Link
                   to="/login"
-                  className="hidden h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium leading-none text-[#5A463B] transition hover:bg-[#F5EFE6] hover:text-[#2B1E16] lg:inline-flex"
+                  className="hidden h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-sm font-medium leading-none text-[#5A463B] transition hover:bg-[#F5EFE6] hover:text-[#2B1E16] xl:px-3 lg:inline-flex"
                 >
                   <UserRound className="h-4 w-4 shrink-0" />
                   Login
@@ -160,7 +159,7 @@ export default function Navbar({ onBookNow }) {
 
                 <Link
                   to="/register"
-                  className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full border border-[#D8C7B4] px-4 text-sm font-medium leading-none text-[#5A463B] transition hover:border-[#8B705A] hover:bg-[#F5EFE6] lg:inline-flex"
+                  className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full border border-[#D8C7B4] px-3 text-sm font-medium leading-none text-[#5A463B] transition hover:border-[#8B705A] hover:bg-[#F5EFE6] xl:px-4 lg:inline-flex"
                 >
                   Sign Up
                 </Link>
@@ -170,7 +169,7 @@ export default function Navbar({ onBookNow }) {
             <button
               type="button"
               onClick={() => onBookNow()}
-              className="hidden h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#2B1E16] px-5 text-sm font-medium leading-none text-[#FCFBF8] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3E2C22] hover:shadow-md lg:inline-flex"
+              className="hidden h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#2B1E16] px-3 text-sm font-medium leading-none text-[#FCFBF8] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3E2C22] hover:shadow-md xl:px-5 lg:inline-flex"
             >
               <Calendar className="h-4 w-4 shrink-0 text-[#DFC7AC]" />
               <span>Book Appointment</span>

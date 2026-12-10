@@ -83,7 +83,7 @@ export default function ContactSection({ onBookNow }) {
   };
 
   return (
-    <section id="contact" className="bg-[#F5EFE6] py-20 sm:py-24 lg:py-28">
+    <section id="contact" className="bg-[#F5EFE6] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
 
         {/* Left Salon Contact Details */}
